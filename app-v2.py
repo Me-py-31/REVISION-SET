@@ -770,8 +770,8 @@ elif st.session_state.page == "revision":
         # Header Bar
         col_hdr1, col_hdr2 = st.columns([3, 1])
         with col_hdr1:
-            st.markdown('<div class="hero-title" style="font-size:1.6rem;">🔬 Revision Workspace</div>', unsafe_allowed_html=True)
-            st.markdown(f'<div class="hero-subtitle" style="margin-bottom:1rem;">Mode: {st.session_state.session_config["mode"]} | Subject: {st.session_state.session_config["discipline"]}</div>', unsafe_allowed_html=True)
+            st.markdown('<div class="hero-title" style="font-size:1.6rem;">🔬 Revision Workspace</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="hero-subtitle" style="margin-bottom:1rem;">Mode: {st.session_state.session_config["mode"]} | Subject: {st.session_state.session_config["discipline"]}</div>', unsafe_allow_html=True)
         with col_hdr2:
             if st.button("⚙️ Setup Screen"):
                 st.session_state.page = "setup"
