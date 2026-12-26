@@ -664,11 +664,11 @@ ALL_QUESTIONS = build_expanded_bank()
 
 # Page 1: FULL PAGE SETUP SCREEN
 if st.session_state.page == "setup":
-    st.markdown('<div class="hero-title">🔬 MedMicro & Pharm Revision Hub</div>', unsafe_allowed_html=True)
-    st.markdown('<div class="hero-subtitle">Configure your custom revision exam session grounded in Medical Bacteriology, Immunology, and Pharmacology.</div>', unsafe_allowed_html=True)
+    st.markdown('<div class="hero-title">🔬 MedMicro & Pharm Revision Hub</div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero-subtitle">Configure your custom revision exam session grounded in Medical Bacteriology, Immunology, and Pharmacology.</div>', unsafe_allow_html=True)
     
-    st.markdown('<div class="setup-card">', unsafe_allowed_html=True)
-    st.markdown('<div class="setup-header">⚙️ Revision Session Setup</div>', unsafe_allowed_html=True)
+    st.markdown('<div class="setup-card">', unsafe_allow_html=True)
+    st.markdown('<div class="setup-header">⚙️ Revision Session Setup</div>', unsafe_allow_html=True)
     
     col1, col2 = st.columns(2)
     
@@ -705,7 +705,7 @@ if st.session_state.page == "setup":
         shuffle_choice = st.checkbox("🔀 Randomize / Shuffle Question Order", value=True)
         instant_fb = st.checkbox("💡 Instant Answer Validation & Explanation Mode", value=True)
 
-    st.markdown("<br>", unsafe_allowed_html=True)
+    st.markdown("<br>", unsafe_allow_html=True)
     
     if st.button("🚀 Continue to Revision Exam"):
         # Filter questions based on choices
@@ -751,7 +751,7 @@ if st.session_state.page == "setup":
         st.session_state.page = "revision"
         st.rerun()
 
-    st.markdown('</div>', unsafe_allowed_html=True)
+    st.markdown('</div>', unsafe_allow_html=True)
 
 # Page 2: EXAM WORKSPACE
 elif st.session_state.page == "revision":
@@ -797,13 +797,13 @@ elif st.session_state.page == "revision":
                 <div class="metric-lbl">Accuracy</div>
             </div>
         </div>
-        """, unsafe_allowed_html=True)
+        """, unsafe_allow_html=True)
         
         # Progress Bar
         st.progress((curr_idx + 1) / total_q)
         
         # Question Card Display
-        st.markdown('<div class="question-card">', unsafe_allowed_html=True)
+        st.markdown('<div class="question-card">', unsafe_allow_html=True)
         
         # Badges
         disc_class = "badge-bact" if "Bacteriology" in q["discipline"] else ("badge-immuno" if "Immunology" in q["discipline"] else "badge-pharm")
@@ -815,7 +815,7 @@ elif st.session_state.page == "revision":
             <span class="badge {type_class}">{q["type"]}</span>
             <span class="badge badge-mcq">{q.get("subtopic", "")}</span>
         </div>
-        """, unsafe_allowed_html=True)
+        """, unsafe_allow_html=True)
         
         # Question Rendering
         if q["type"] == "MCQ":
@@ -849,11 +849,11 @@ elif st.session_state.page == "revision":
                 else:
                     st.error(f"❌ Incorrect. Correct answer: Option {chr(65 + q['answer'])} ({q['options'][q['answer']]})")
                     
-                st.markdown(f'<div class="vignette-box"><strong>Diagnostic Rationale:</strong><br>{q["explanation"]}</div>', unsafe_allowed_html=True)
+                st.markdown(f'<div class="vignette-box"><strong>Diagnostic Rationale:</strong><br>{q["explanation"]}</div>', unsafe_allow_html=True)
                 
         elif q["type"] == "Conceptual":
             st.markdown(f"### Q{curr_idx + 1}. [Conceptual Clinical Vignette]")
-            st.markdown(f'<div class="vignette-box"><strong>Clinical Vignette:</strong><br>{q["vignette"]}</div>', unsafe_allowed_html=True)
+            st.markdown(f'<div class="vignette-box"><strong>Clinical Vignette:</strong><br>{q["vignette"]}</div>', unsafe_allow_html=True)
             
             st.markdown("#### Mechanistic Questions:")
             for sub_q in q["sub_questions"]:
@@ -868,7 +868,7 @@ elif st.session_state.page == "revision":
                 st.success("Marked as reviewed!")
                 st.rerun()
 
-        st.markdown('</div>', unsafe_allowed_html=True)
+        st.markdown('</div>', unsafe_allow_html=True)
         
         # Navigation Buttons
         col_nav1, col_nav2, col_nav3 = st.columns([1, 2, 1])
@@ -877,7 +877,7 @@ elif st.session_state.page == "revision":
                 st.session_state.current_idx -= 1
                 st.rerun()
         with col_nav2:
-            st.markdown(f'<div style="text-align:center; padding-top:0.5rem; color:#64748b; font-size:0.9rem;">Question {curr_idx + 1} of {total_q}</div>', unsafe_allowed_html=True)
+            st.markdown(f'<div style="text-align:center; padding-top:0.5rem; color:#64748b; font-size:0.9rem;">Question {curr_idx + 1} of {total_q}</div>', unsafe_allow_html=True)
         with col_nav3:
             if st.button("Next ➡️") and curr_idx < total_q - 1:
                 st.session_state.current_idx += 1
