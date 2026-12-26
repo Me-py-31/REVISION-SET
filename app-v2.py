@@ -133,7 +133,7 @@ st.markdown("""
         color: #334155;
     }
 </style>
-""", unsafe_allowed_html=True)
+""", unsafe_allow_html=True)
 
 # State Management
 if "page" not in st.session_state:
